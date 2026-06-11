@@ -1,0 +1,22 @@
+# robinhood_agent dependencies
+# Install with: pip install -r requirements.txt
+
+# Broker / MCP transport
+requests>=2.31.0
+
+# Market data — Polygon.io (price bars, ticker details)
+polygon-api-client>=1.12.0
+
+# Earnings calendar — Yahoo Finance
+yfinance>=0.2.40
+
+# Technical indicators / data wrangling
+numpy>=1.26.0
+pandas>=2.2.0
+pandas-ta>=0.3.14b
+
+# Trading-day calendar (NYSE holidays, sessions)
+pandas-market-calendars>=4.3.1
+
+# Environment variable management (optional but recommended)
+python-dotenv>=1.0.0
