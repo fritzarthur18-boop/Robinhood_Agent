@@ -39,7 +39,7 @@ import requests
 
 # ── Constants ─────────────────────────────────────────────────────────────────
 _MCP_ENDPOINT = "https://agent.robinhood.com/mcp/trading"
-_AGENTIC_ACCOUNT = "965904469"           # Only agentic_allowed=True account
+_AGENTIC_ACCOUNT = os.environ.get("ROBINHOOD_ACCOUNT_NUMBER", "")  # Set in .env
 _MAX_POSITIONS = 4
 _MAX_POSITION_PCT = 0.20
 _MIN_CASH_RESERVE_PCT = 0.20
@@ -203,9 +203,14 @@ class RobinhoodMCPAdapter:
                 "No bearer token supplied.  Set ROBINHOOD_MCP_TOKEN or pass "
                 "bearer_token='...' to RobinhoodMCPAdapter()."
             )
+        account = os.environ.get("ROBINHOOD_ACCOUNT_NUMBER") or _AGENTIC_ACCOUNT
+        if not account:
+            raise ValueError(
+                "No account number supplied.  Set ROBINHOOD_ACCOUNT_NUMBER in .env."
+            )
         self._transport = _MCPTransport(token)
         self.dry_run = dry_run
-        self.account_number = _AGENTIC_ACCOUNT
+        self.account_number = account
 
     # ── Read: account ──────────────────────────────────────────────────────────
     def get_account_snapshot(self) -> AccountSnapshot:
