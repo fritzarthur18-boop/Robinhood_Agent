@@ -10,6 +10,8 @@ All steps are read-only.  The adapter is locked in dry_run=True.
 
 import os
 import sys
+from dotenv import load_dotenv
+load_dotenv()
 from robinhood_mcp_adapter import RobinhoodMCPAdapter
 
 PASS = "  PASS"
